@@ -418,12 +418,11 @@ EBayData.getItem=function(_43,_44,_45){
 pc.Log.info("EBayData.getItem called[itemId="+_43+"]");
 try{
 if(this.data.user.token!=undefined){
-if(_44!=undefined){
-pc.Log.info("Found transaction, transactionId="+_44.transactionId);
-EBayTradingLib.getTransactionItem(this.data.user.token,this.data.user.locale,_43,_44.transactionId,this._handleGetItem.bind(this,_44,_45));
-}else{
+// Won/sold items used to follow GetItem with a Trading GetItemTransactions
+// call (deprecated 2026-11-13, decommissioned 2027-06-30). It only re-fetched
+// the Transaction the WonList/SoldList already parsed via _parseTransaction,
+// so _handleGetItem now applies that in-hand transaction (_44) to the item.
 EBayTradingLib.getItem(this.data.user.token,this.data.user.locale,_43,this._handleGetItem.bind(this,_44,_45));
-}
 }else{
 // Anonymous fallback: Shopping API is decommissioned, and guest browsing
 // was dropped anyway (login is required for everything now) — this branch
@@ -1083,7 +1082,17 @@ _122.isWatching=true;
 _122.isWatching=false;
 }
 if(_11f){
+// Same item-level fields EBayTradingLib._parseTransaction sets, which
+// ArticleFacade/ArticleListItem read off the article directly.
 _122.transaction=_11f;
+_122.transactionId=_11f.transactionId;
+_122.buyerID=_11f.buyerID;
+_122.quantityPurchased=_11f.quantityPurchased;
+_122.transactionTime=_11f.transactionTime;
+_122.transactionPrice=_11f.transactionPrice;
+_122.transactionPriceCurrency=_11f.transactionPriceCurrency;
+_122.totalPrice=_11f.totalPrice;
+_122.totalPriceCurrency=_11f.totalPriceCurrency;
 _122.feedbackLeft=_11f.feedbackLeft;
 _122.feedbackReceived=_11f.feedbackReceived;
 }

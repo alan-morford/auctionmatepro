@@ -23,10 +23,6 @@ var _26=Helpers.Locale.getCountry(_23);
 var _27=EBayConfig.SITE_CONFIG[_26].SITE_ID;
 this._ajaxRequest("GetItem",this._createGetItemRequest(_22,_23,_24),_27,this._handleGetItemResponseSuccess.bind(this,_23,_25),this._handleGetItemResponseFailure.bind(this,_25));
 };
-EBayTradingLib.getTransactionItem=function(_28,_29,_2a,_2b,_2c){
-pc.Log.info("EBayTradingLib.getTransactionItem called[locale= "+_29+", itemId="+_2a+"]");
-this.getItem(_28,_29,_2a,this._handleGetTransactionItem.bind(this,_28,_29,_2b,_2c));
-};
 EBayTradingLib.getFeedback=function(_2d,_2e,_2f,_30,_31,_32){
 pc.Log.info("EBayTradingLib.getFeedback called[locale="+_2e+", userId="+_2f+", pageNumber="+_30+", entriesPerPage="+_31+"]");
 var _33=Helpers.Locale.getCountry(_2e);
@@ -102,41 +98,6 @@ var _8c=Helpers.Locale.getCountry(_8a);
 var _8d=EBayConfig.SITE_CONFIG[_8c].SITE_ID;
 this._ajaxRequest("GetChallengeToken",this._createGetChallengeTokenRequest(_89,_8a),_8d,this._handleGetChallengeTokenResponseSuccess.bind(this,_8b),this._handleGetChallengeTokenResponseFailure.bind(this,_8b));
 };
-EBayTradingLib.getClientAlertsAuthToken=function(_8e,_8f,_90){
-pc.Log.info("EBayTradingLib.getClientAlertsAuthToken called[locale="+_8f+"]");
-var _91=Helpers.Locale.getCountry(_8f);
-var _92=EBayConfig.SITE_CONFIG[_91].SITE_ID;
-this._ajaxRequest("GetClientAlertsAuthToken",this._createGetClientAlertsAuthTokenRequest(_8e,_8f),_92,this._handleGetClientAlertsAuthTokenResponseSuccess.bind(this,_90),this._handleGetClientAlertsAuthTokenResponseFailure.bind(this,_90));
-};
-EBayTradingLib.setNotificationPreferences=function(_93,_94,_95,_96,_97,_98,_99,_9a,_9b,_9c,_9d,_9e,_9f,_a0,_a1,_a2,_a3,_a4,_a5,_a6,_a7,_a8,_a9,_aa){
-pc.Log.info("EBayTradingLib.setNotificationPreferences called[locale="+_94+"]");
-var _ab=[];
-var _ac=[];
-_95?_ab.push(EBayConstants.ClientAlertsTypes.END_OF_AUCTION):_ab.push(EBayConstants.ClientAlertsTypes.END_OF_AUCTION);
-_96?_ab.push(EBayConstants.ClientAlertsTypes.FIXED_PRICE_END_OF_TRANSACTION):_ab.push(EBayConstants.ClientAlertsTypes.FIXED_PRICE_END_OF_TRANSACTION);
-_97?_ab.push(EBayConstants.ClientAlertsTypes.FIXED_PRICE_TRANSACTION):_ab.push(EBayConstants.ClientAlertsTypes.FIXED_PRICE_TRANSACTION);
-_98?_ab.push(EBayConstants.ClientAlertsTypes.BID_RECEIVED):_ab.push(EBayConstants.ClientAlertsTypes.BID_RECEIVED);
-_99?_ab.push(EBayConstants.ClientAlertsTypes.ITEM_SOLD):_ab.push(EBayConstants.ClientAlertsTypes.ITEM_SOLD);
-_9a?_ab.push(EBayConstants.ClientAlertsTypes.ITEM_UNSOLD):_ab.push(EBayConstants.ClientAlertsTypes.ITEM_SOLD);
-_9b?_ab.push(EBayConstants.ClientAlertsTypes.ASK_SELLER_QUESTION):_ab.push(EBayConstants.ClientAlertsTypes.ASK_SELLER_QUESTION);
-_9c?_ab.push(EBayConstants.ClientAlertsTypes.WATCHED_ITEM_ENDING_SOON):_ab.push(EBayConstants.ClientAlertsTypes.WATCHED_ITEM_ENDING_SOON);
-_9d?_ab.push(EBayConstants.ClientAlertsTypes.OUT_BID):_ab.push(EBayConstants.ClientAlertsTypes.OUT_BID);
-_9e?_ab.push(EBayConstants.ClientAlertsTypes.SECOND_CHANCE_OFFER):_ab.push(EBayConstants.ClientAlertsTypes.SECOND_CHANCE_OFFER);
-_9f?_ab.push(EBayConstants.ClientAlertsTypes.ITEM_WON):_ab.push(EBayConstants.ClientAlertsTypes.ITEM_WON);
-_a0?_ab.push(EBayConstants.ClientAlertsTypes.ITEM_LOST):_ab.push(EBayConstants.ClientAlertsTypes.ITEM_LOST);
-_a1?_ab.push(EBayConstants.ClientAlertsTypes.ITEM_MARKED_PAID):_ab.push(EBayConstants.ClientAlertsTypes.ITEM_MARKED_PAID);
-_a2?_ab.push(EBayConstants.ClientAlertsTypes.ITEM_MARKED_SHIPPED):_ab.push(EBayConstants.ClientAlertsTypes.ITEM_MARKED_SHIPPED);
-_a3?_ab.push(EBayConstants.ClientAlertsTypes.FEEDBACK_STAR_CHANGED):_ab.push(EBayConstants.ClientAlertsTypes.FEEDBACK_STAR_CHANGED);
-_a4?_ab.push(EBayConstants.ClientAlertsTypes.FEEDBACK_LEFT):_ab.push(EBayConstants.ClientAlertsTypes.FEEDBACK_LEFT);
-_a5?_ab.push(EBayConstants.ClientAlertsTypes.FEEDBACK_RECEIVED):_ab.push(EBayConstants.ClientAlertsTypes.FEEDBACK_RECEIVED);
-_a6?_ab.push(EBayConstants.ClientAlertsTypes.BEST_OFFER):_ab.push(EBayConstants.ClientAlertsTypes.BEST_OFFER);
-_a7?_ab.push(EBayConstants.ClientAlertsTypes.BEST_OFFER_DECLINED):_ab.push(EBayConstants.ClientAlertsTypes.BEST_OFFER_DECLINED);
-_a8?_ab.push(EBayConstants.ClientAlertsTypes.BEST_OFFER_PLACED):_ab.push(EBayConstants.ClientAlertsTypes.BEST_OFFER_PLACED);
-_a9?_ab.push(EBayConstants.ClientAlertsTypes.COUNTER_OFFER_RECEIVED):_ab.push(EBayConstants.ClientAlertsTypes.COUNTER_OFFER_RECEIVED);
-var _ad=Helpers.Locale.getCountry(_94);
-var _ae=EBayConfig.SITE_CONFIG[_ad].SITE_ID;
-this._ajaxRequest("SetNotificationPreferences",this._createSetNotificationPreferencesRequest(_93,_94,_ab,_ac),_ae,this._handleSetNotificationPreferencesResponseSuccess.bind(this,_aa),this._handleSetNotificationPreferencesResponseFailure.bind(this,_aa));
-};
 EBayTradingLib.getItemsAwaitingFeedback=function(_af,_b0,_b1,_b2,_b3){
 pc.Log.info("EBayTradingLib.getItemsAwaitingFeedback called[locale="+_b0+", pageNumber="+_b1+", entriesPerPage="+_b2+"]");
 var _b4=Helpers.Locale.getCountry(_b0);
@@ -155,12 +116,6 @@ var _c9=Helpers.Locale.getCountry(_c5);
 var _ca=EBayConfig.SITE_CONFIG[_c9].SITE_ID;
 this._ajaxRequest("SetUserNotes",this._createSetUserNotesRequest(_c4,_c5,_c6,_c7),_ca,this._handleSetUserNotesSuccess.bind(this,_c8),this._handleSetUserNotesFailure.bind(this,_c8));
 };
-EBayTradingLib.getCategories=function(_cb,_cc,_cd,_ce,_cf){
-pc.Log.info("EBayTradingLib.getCategories called[locale="+_cc+", categorySiteId="+categorySiteid+", returnAll="+_ce+"]");
-var _d0=Helpers.Locale.getCountry(_cc);
-var _d1=EBayConfig.SITE_CONFIG[_d0].SITE_ID;
-this._ajaxRequest("GetCategories",this._createGetCategoriesRequest(_cb,_cc,_cd,_ce),_d1,this._handleGetCategoriesSuccess.bind(this,_cf),this._handleGetCategoriesFailure.bind(this,_cf));
-};
 EBayTradingLib.getBestOffers=function(_d2,_d3,_d4,_d5,_d6){
 pc.Log.info("EBayTradingLib.getBestOffers called[locale="+_d3+", itemId="+_d4+", onlyActive="+_d5+"]");
 var _d7=Helpers.Locale.getCountry(_d3);
@@ -177,12 +132,6 @@ EBayTradingLib.addItem=function(_e4,_e5,_e6,_e7,_e8,_e9,_ea,_eb,_ec,_ed,_ee,_ef)
 var _f0=Helpers.Locale.getCountry(_e5);
 var _f1=EBayConfig.SITE_CONFIG[_f0].SITE_ID;
 this._ajaxRequest("AddItem",this._createAddItem(_e4,_e5,_e6,_e7,_e8,_e9,_ea,_eb,_ec,_ed,_ee),_f1,this._handleAddItemSuccess.bind(this,_ef),this._handleAddItemFailure.bind(this,_ef));
-};
-EBayTradingLib._getItemTransactions=function(_f6,_f7,_f8,_f9,_fa){
-pc.Log.info("EBayTradingLib.getItemTransactions called[locale= "+_f7+", itemId="+_f8.itemId+", transactionId="+_f9+"]");
-var _fb=Helpers.Locale.getCountry(_f7);
-var _fc=EBayConfig.SITE_CONFIG[_fb].SITE_ID;
-this._ajaxRequest("GetItemTransactions",this._createGetItemTransactionsRequest(_f6,_f7,_f8.itemId,_f9),_fc,this._handleGetItemTransactionsResponseSuccess.bind(this,_f7,_f8,_fa),this._handleGetItemTransactionsResponseFailure.bind(this,_fa));
 };
 EBayTradingLib._ajaxRequest=function(_fd,_fe,_ff,_100,_101){
 if(enyo.application.appdata.connectionInformation.isInternetConnectionAvailable){
@@ -372,10 +321,6 @@ EBayTradingLib._createGetFeedbackRequest=function(_12f,_130,_131,_132,_133){
 var _134="<?xml version=\"1.0\" encoding=\"utf-8\"?>"+"<GetFeedbackRequest xmlns=\"urn:ebay:apis:eBLBaseComponents\">"+"<ErrorLanguage>"+_130+"</ErrorLanguage>"+"<DetailLevel>ReturnAll</DetailLevel>"+"<UserID>"+_131+"</UserID>"+"<Pagination><EntriesPerPage>"+_133+"</EntriesPerPage><PageNumber>"+_132+"</PageNumber></Pagination>"+"</GetFeedbackRequest>";
 return _134;
 };
-EBayTradingLib._createGetItemTransactionsRequest=function(_135,_136,_137,_138){
-var _139="<?xml version=\"1.0\" encoding=\"utf-8\"?>"+"<GetItemTransactionsRequest xmlns=\"urn:ebay:apis:eBLBaseComponents\">"+"<ErrorLanguage>"+_136+"</ErrorLanguage>"+"<DetailLevel>ReturnAll</DetailLevel>"+"<ItemID>"+_137+"</ItemID>"+"<TransactionID>"+_138+"</TransactionID>"+"</GetItemTransactionsRequest>";
-return _139;
-};
 EBayTradingLib._createGetAllBiddersRequest=function(_13a,_13b,_13c){
 var _13d="<?xml version=\"1.0\" encoding=\"utf-8\"?>"+"<GetAllBiddersRequest xmlns=\"urn:ebay:apis:eBLBaseComponents\">"+"<ErrorLanguage>"+_13b+"</ErrorLanguage>"+"<CallMode>ViewAll</CallMode>"+"<ItemID>"+_13c+"</ItemID>"+"</GetAllBiddersRequest>";
 return _13d;
@@ -477,21 +422,6 @@ EBayTradingLib._createGetChallengeTokenRequest=function(_175,_176){
 var _177="<?xml version=\"1.0\" encoding=\"utf-8\"?>"+"<GetChallengeTokenRequest xmlns=\"urn:ebay:apis:eBLBaseComponents\">"+"<ErrorLanguage>"+_176+"</ErrorLanguage>"+"</GetChallengeTokenRequest>";
 return _177;
 };
-EBayTradingLib._createGetClientAlertsAuthTokenRequest=function(_178,_179){
-var _17a="<?xml version=\"1.0\" encoding=\"utf-8\"?>"+"<GetClientAlertsAuthTokenRequest xmlns=\"urn:ebay:apis:eBLBaseComponents\">"+"<ErrorLanguage>"+_179+"</ErrorLanguage>"+"</GetClientAlertsAuthTokenRequest>";
-return _17a;
-};
-EBayTradingLib._createSetNotificationPreferencesRequest=function(_17b,_17c,_17d,_17e){
-var _17f="<?xml version=\"1.0\" encoding=\"utf-8\"?>"+"<SetNotificationPreferencesRequest xmlns=\"urn:ebay:apis:eBLBaseComponents\">"+"<ErrorLanguage>"+_17c+"</ErrorLanguage>"+"<UserDeliveryPreferenceArray>";
-for(var i=0;i<_17d.length;i++){
-_17f+="<NotificationEnable><EventType>"+_17d[i]+"</EventType><EventEnable>Enable</EventEnable></NotificationEnable>";
-}
-for(var i=0;i<_17e.length;i++){
-_17f+="<NotificationEnable><EventType>"+_17e[i]+"</EventType><EventEnable>Disable</EventEnable></NotificationEnable>";
-}
-_17f+="</UserDeliveryPreferenceArray>"+"</SetNotificationPreferencesRequest>";
-return _17f;
-};
 EBayTradingLib._createGetItemsAwaitingFeedbackRequest=function(_180,_181,_182,_183){
 var _184="<?xml version=\"1.0\" encoding=\"utf-8\"?>"+"<GetItemsAwaitingFeedbackRequest xmlns=\"urn:ebay:apis:eBLBaseComponents\">"+"<ErrorLanguage>"+_181+"</ErrorLanguage>"+"<Pagination><EntriesPerPage>"+_183+"</EntriesPerPage><PageNumber>"+_182+"</PageNumber></Pagination>"+"</GetItemsAwaitingFeedbackRequest>";
 return _184;
@@ -529,17 +459,6 @@ req+="<Action>Delete</Action >";
 }
 req+="</SetUserNotesRequest>";
 return _193;
-};
-EBayTradingLib._createGetCategoriesRequest=function(_194,_195,_196,_197){
-var _198="<?xml version=\"1.0\" encoding=\"utf-8\"?>"+"<GetCategoriesRequest xmlns=\"urn:ebay:apis:eBLBaseComponents\">"+"<ErrorLanguage>"+locale+"</ErrorLanguage>";
-if(_196){
-req+="<CategorySiteID >"+_196+"</CategorySiteID  >";
-}
-if(_197){
-req+="<DetailLevel>ReturnAll</DetailLevel>";
-}
-req+="</GetCategoriesRequest>";
-return _198;
 };
 EBayTradingLib._createGetBestOffersRequest=function(_199,_19a,_19b,_19c){
 var _19d="<?xml version=\"1.0\" encoding=\"utf-8\"?>"+"<GetBestOffersRequest xmlns=\"urn:ebay:apis:eBLBaseComponents\">"+"<ErrorLanguage>"+_19a+"</ErrorLanguage>"+"<ItemID>"+_19b+"</ItemID>"+"<DetailLevel>ReturnAll</DetailLevel>";
@@ -715,38 +634,6 @@ _1f2(false,_1f8);
 };
 EBayTradingLib._handleGetItemResponseFailure=function(_1f9,_1fa){
 _1f9(false,_1fa);
-};
-EBayTradingLib._handleGetTransactionItem=function(_1fb,_1fc,_1fd,_1fe,_1ff,_200){
-try{
-if(_1ff){
-this._getItemTransactions(_1fb,_1fc,_200,_1fd,this._handleGetTransactionItem2.bind(this,_1fe));
-}else{
-_1fe(false,_200);
-}
-}
-catch(e){
-pc.Log.logException(e);
-var _201={errorCode:EBayConstants.ErrorCodes.COMMON_ERROR,errorCodeNumerical:"ETL-10"};
-_1fe(false,_201);
-}
-};
-EBayTradingLib._handleGetTransactionItem2=function(_202,_203,_204){
-_202(_203,_204);
-};
-EBayTradingLib._handleGetItemTransactionsResponseSuccess=function(_205,item,_206,_207){
-try{
-var _208=Helpers.XML.getNode("//GetItemTransactionsResponse/TransactionArray/Transaction",_207);
-var _209=this._parseTransaction(_208,item,_205);
-_206(true,_209);
-}
-catch(e){
-pc.Log.logException(e);
-var _20a={errorCode:EBayConstants.ErrorCodes.COMMON_ERROR,errorCodeNumerical:"ETL-11"};
-_206(false,_20a);
-}
-};
-EBayTradingLib._handleGetItemTransactionsResponseFailure=function(_20b,_20c){
-_20b(false,_20c);
 };
 EBayTradingLib._handleGetFeedbackResponseSuccess=function(_20d,_20e,_20f){
 try{
@@ -1471,19 +1358,6 @@ _35e(true,_363);
 EBayTradingLib._handleGetChallengeTokenResponseFailure=function(_364,_365){
 _364(false,_365);
 };
-EBayTradingLib._handleGetClientAlertsAuthTokenResponseSuccess=function(_366,_367){
-var _368=Helpers.XML.getNodeText("//GetClientAlertsAuthTokenResponse/ClientAlertsAuthToken",_367);
-_366(true,_368);
-};
-EBayTradingLib._handleGetClientAlertsAuthTokenResponseFailure=function(_369,_36a){
-_369(false,_36a);
-};
-EBayTradingLib._handleSetNotificationPreferencesResponseSuccess=function(_36b,_36c){
-_36b(true,undefined);
-};
-EBayTradingLib._handleSetNotificationPreferencesResponseFailure=function(_36d,_36e){
-_36d(false,_36e);
-};
 EBayTradingLib._handleGetItemsAwaitingFeedbackSuccess=function(_36f,_370){
 var _371=Helpers.XML.getNodeAsNumber("//GetItemsAwaitingFeedbackResponse/ItemsAwaitingFeedback/PaginationResult/TotalNumberOfEntries",_370);
 var _372={count:_371,feedbackTransactions:[],};
@@ -1509,12 +1383,6 @@ _37b(true,undefined);
 };
 EBayTradingLib._handleSetUserNotesFailure=function(_37d,_37e){
 _37d(false,_37e);
-};
-EBayTradingLib._handleGetCategoriesSuccess=function(_37f,_380){
-var _381=Helpers.XML.getNodeText("CategoryVersion",_380);
-};
-EBayTradingLib._handleGetCategoriesFailure=function(_382,_383){
-_382(false,_383);
 };
 EBayTradingLib._handleGetBestOffersSuccess=function(_384,_385){
 var _386={bestOffers:[]};
